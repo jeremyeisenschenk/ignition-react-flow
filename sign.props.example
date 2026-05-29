@@ -1,0 +1,12 @@
+# This 'sign.props' file is required for signing modules. It should NOT be committed because it contains private
+# signing material paths and passwords. Copy this file to either the project root or your user home directory and
+# rename it to 'sign.props'.
+
+# These property names match the io.ia.sdk.modl Gradle plugin.
+# Paths can be relative to the root of the module project, or full paths.
+
+ignition.signing.keystoreFile=./private/mykeys.pfx
+ignition.signing.keystorePassword=myPassword1234
+ignition.signing.certFile=./private/certificates.p7b
+ignition.signing.certAlias=fake_alias
+ignition.signing.certPassword=supersecure5678

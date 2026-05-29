@@ -1,0 +1,199 @@
+{
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "nodes": {
+            "type": "array",
+            "description": "Nodes displayed in the flow diagram.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "id",
+                    "label"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Unique node identifier.",
+                        "default": ""
+                    },
+                    "label": {
+                        "type": "string",
+                        "description": "Text displayed inside the node.",
+                        "default": "Node"
+                    },
+                    "x": {
+                        "type": "number",
+                        "description": "Horizontal node position.",
+                        "default": 0
+                    },
+                    "y": {
+                        "type": "number",
+                        "description": "Vertical node position.",
+                        "default": 0
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "React Flow node type.",
+                        "enum": [
+                            "default",
+                            "input",
+                            "output"
+                        ],
+                        "default": "default"
+                    },
+                    "draggable": {
+                        "type": "boolean",
+                        "description": "Allow this node to be dragged.",
+                        "default": true
+                    },
+                    "className": {
+                        "type": "string",
+                        "description": "Optional CSS class for this node.",
+                        "default": ""
+                    }
+                }
+            },
+            "default": [
+                {
+                    "id": "source",
+                    "label": "Source",
+                    "x": 60,
+                    "y": 80,
+                    "type": "input",
+                    "draggable": true,
+                    "className": ""
+                },
+                {
+                    "id": "target",
+                    "label": "Target",
+                    "x": 320,
+                    "y": 80,
+                    "type": "output",
+                    "draggable": true,
+                    "className": ""
+                }
+            ]
+        },
+        "connections": {
+            "type": "array",
+            "description": "Objects that connect nodes together.",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "source",
+                    "target"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "Unique connection identifier. If empty, one is generated from source and target.",
+                        "default": ""
+                    },
+                    "source": {
+                        "type": "string",
+                        "description": "Source node id.",
+                        "default": ""
+                    },
+                    "target": {
+                        "type": "string",
+                        "description": "Target node id.",
+                        "default": ""
+                    },
+                    "sourceHandle": {
+                        "type": "string",
+                        "description": "Optional React Flow source handle id.",
+                        "default": ""
+                    },
+                    "targetHandle": {
+                        "type": "string",
+                        "description": "Optional React Flow target handle id.",
+                        "default": ""
+                    },
+                    "label": {
+                        "type": "string",
+                        "description": "Optional connection label.",
+                        "default": ""
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "React Flow edge type.",
+                        "enum": [
+                            "default",
+                            "straight",
+                            "step",
+                            "smoothstep"
+                        ],
+                        "default": "smoothstep"
+                    },
+                    "animated": {
+                        "type": "boolean",
+                        "description": "Animate the connection path.",
+                        "default": false
+                    },
+                    "className": {
+                        "type": "string",
+                        "description": "Optional CSS class for this connection.",
+                        "default": ""
+                    }
+                }
+            },
+            "default": [
+                {
+                    "id": "source-to-target",
+                    "source": "source",
+                    "target": "target",
+                    "sourceHandle": "",
+                    "targetHandle": "",
+                    "label": "",
+                    "type": "smoothstep",
+                    "animated": true,
+                    "className": ""
+                }
+            ]
+        },
+        "fitView": {
+            "type": "boolean",
+            "description": "Automatically fit the diagram inside the component bounds.",
+            "default": true
+        },
+        "showControls": {
+            "type": "boolean",
+            "description": "Show zoom and fit controls.",
+            "default": true
+        },
+        "showMiniMap": {
+            "type": "boolean",
+            "description": "Show an overview mini map.",
+            "default": false
+        },
+        "showBackground": {
+            "type": "boolean",
+            "description": "Show the diagram background grid.",
+            "default": true
+        },
+        "nodesDraggable": {
+            "type": "boolean",
+            "description": "Allow nodes to be dragged.",
+            "default": true
+        },
+        "nodesConnectable": {
+            "type": "boolean",
+            "description": "Allow users to draw new connections between nodes.",
+            "default": true
+        },
+        "elementsSelectable": {
+            "type": "boolean",
+            "description": "Allow nodes and connections to be selected.",
+            "default": true
+        },
+        "style": {
+            "$ref": "urn:ignition-schema:schemas/style-properties.schema.json",
+            "default": {
+                "classes": ""
+            }
+        }
+    }
+}
